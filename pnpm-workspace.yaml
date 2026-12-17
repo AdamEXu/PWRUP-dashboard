@@ -12,13 +12,15 @@ onlyBuiltDependencies:
 # Pin every Zod copy to 4.6.7 (GHSA-mrhx-c7xc-m3w5 / CVE-2023-54404). 4.6.6 is the
 # first patched 4.x; there is no patched 3.x. Force ntcore-ts-client's zod ^3.24.3
 # onto 4.6.7 as well so no 3.x remains in the tree.
-# Pin electron 45.6.1 (Chromium 156.0.8078.129 security backports; 45.6.2/45.7.0 are <7d).
-# Hold @types/node on the 22.x line (22.20.7); 22.20.8 and 26.x are too new or a major.
-# Pin lucide-react 1.88.0; 1.89+ is younger than 7 days.
-# Pin Radix UI to 2026-12-06 GitHub Actions builds; 2026-12-07 20:10 patch line is <7d.
+# Pin electron 45.7.0 (newest 45.x at least 7 days old; 45.8.0/45.8.1 are <7d).
+# Hold @types/node on the 22.x line (22.20.8); 26.x is a major.
+# Pin lucide-react 1.89.0; 1.90+ is younger than 7 days.
+# Pin Radix UI to 2026-12-07 20:10 GitHub Actions patch line; 2026-12-16 line is <7d.
 # Pin @react-three/fiber 9.8.1; 9.8.2 is still hand-published without provenance.
 # Pin protobufjs 8.8.1 and concurrently 10.1.0.
-# Next.js 16.5.1 (GitHub Actions + provenance). Floor remains 16.4.5 for Nov 2026 GHSAs.
+# Next.js 16.5.2 (Dec 15 2026 High GHSAs; GitHub Actions + provenance).
+# Do not take 16.5.3 (published Dec 17, <7d, bugfix-only). Floor remains 16.4.5 for
+# Nov 2026 GHSAs.
 # Image optimizer still requires sharp >=0.35.5.
 # Pin cross-spawn 7.1.2 (GHSA-ghv9-86vm-4v8m Critical / GHSA-m6qr-m48x-3xhh High /
 # GHSA-w3gc-668g-rf8f High). Stay on 7.x; 8.0.0 is a major.
@@ -26,23 +28,23 @@ onlyBuiltDependencies:
 # the API and would break electron-builder/node-gyp.
 overrides:
   zod: 4.6.7
-  electron: 45.6.1
+  electron: 45.7.0
   cross-spawn: 7.1.2
-  "@types/node@^22.20.5": 22.20.7
-  lucide-react: 1.88.0
-  "@radix-ui/react-collapsible": 1.2.3
-  "@radix-ui/react-dialog": 1.3.3
-  "@radix-ui/react-dropdown-menu": 2.2.3
-  "@radix-ui/react-label": 2.1.19
-  "@radix-ui/react-scroll-area": 1.4.2
-  "@radix-ui/react-separator": 1.2.2
-  "@radix-ui/react-slider": 1.6.3
-  "@radix-ui/react-slot": 1.5.2
-  "@radix-ui/react-switch": 1.4.3
-  "@radix-ui/react-tabs": 1.2.3
-  "@radix-ui/react-tooltip": 1.4.3
+  "@types/node@^22.20.5": 22.20.8
+  lucide-react: 1.89.0
+  "@radix-ui/react-collapsible": 1.2.4
+  "@radix-ui/react-dialog": 1.3.4
+  "@radix-ui/react-dropdown-menu": 2.2.4
+  "@radix-ui/react-label": 2.1.20
+  "@radix-ui/react-scroll-area": 1.4.3
+  "@radix-ui/react-separator": 1.2.3
+  "@radix-ui/react-slider": 1.6.4
+  "@radix-ui/react-slot": 1.5.3
+  "@radix-ui/react-switch": 1.4.4
+  "@radix-ui/react-tabs": 1.2.4
+  "@radix-ui/react-tooltip": 1.4.4
   "@react-three/fiber": 9.8.1
   protobufjs: 8.8.1
   concurrently: 10.1.0
   sharp: ">=0.35.5"
-  next: 16.5.1
+  next: 16.5.2

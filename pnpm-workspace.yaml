@@ -26,6 +26,8 @@ onlyBuiltDependencies:
 # GHSA-w3gc-668g-rf8f High). Stay on 7.x; 8.0.0 is a major.
 # Hold tar 7.5.23: High GHSA-25mm-r35j-6hgm is fixed only in tar 8, which rewrites
 # the API and would break electron-builder/node-gyp.
+# Pin es-toolkit 1.54.0 (GHSA-mc5p-3gj7-h877). Affected >=1.26.0 <1.53.1;
+# 1.53.1 is first patched. 1.54.0 is the newest age-eligible release.
 overrides:
   zod: 4.6.7
   electron: 45.7.0
@@ -48,3 +50,4 @@ overrides:
   concurrently: 10.1.0
   sharp: ">=0.35.5"
   next: 16.5.2
+  "es-toolkit@>=1.26.0 <1.53.1": 1.54.0

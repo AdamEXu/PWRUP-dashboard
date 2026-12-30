@@ -28,6 +28,10 @@ onlyBuiltDependencies:
 # Age-eligible tar 8.2.0 still carries other advisories; 8.2.1+ is <7d.
 # Pin es-toolkit 1.54.0 (GHSA-mc5p-3gj7-h877). Affected >=1.26.0 <1.53.1;
 # 1.53.1 is first patched. 1.54.0 is the newest age-eligible release.
+# Pin ws 8.23.4 (GHSA-w7p6-25gg-jppr / GHSA-rx28-c24h-x234 High DoS).
+# Affected 8.x is <8.23.2; 8.23.4 is the newest 8.x more than 7 days old.
+# Keep any already-patched 8.23.2+. Other majors (5.2.9 / 6.2.8 / 7.5.15) are
+# not in this tree.
 overrides:
   zod: 4.6.7
   electron: 45.8.2
@@ -52,3 +56,4 @@ overrides:
   next: 16.5.3
   tar: 7.5.24
   "es-toolkit@>=1.26.0 <1.53.1": 1.54.0
+  "ws@>=8.0.0 <8.23.2": 8.23.4
